@@ -1,0 +1,98 @@
+// ========================================
+// Bootstrap-style Alert Color Variables
+// ========================================
+
+// Danger
+$danger-bg: #f8d7da;
+$danger-border: #f5c2c7;
+$danger-color: #842029;
+
+// Success
+$success-bg: #d1e7dd;
+$success-border: #badbcc;
+$success-color: #0f5132;
+
+// Warning
+$warning-bg: #fff3cd;
+$warning-border: #ffecb5;
+$warning-color: #664d03;
+
+// Info
+$info-bg: #cff4fc;
+$info-border: #b6effb;
+$info-color: #055160;
+
+// Primary
+$primary-bg: #cfe2ff;
+$primary-border: #9ec5fe;
+$primary-color: #084298;
+
+// Secondary
+$secondary-bg: #e2e3e5;
+$secondary-border: #d3d6d8;
+$secondary-color: #41464b;
+
+// Light
+$light-bg: #fefefe;
+$light-border: #fdfdfe;
+$light-color: #636464;
+
+// Dark
+$dark-bg: #d3d3d4;
+$dark-border: #bcbebf;
+$dark-color: #141619;
+
+@mixin AlertType($name, $bg, $border, $color) {
+  .#{$name} {
+    border: 3px dotted $border;
+    color: $color;
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    background-color: $bg;
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    p {
+      line-height: 1.6;
+      margin: 0;
+    }
+  }
+}
+
+// Alert type classes
+
+@include AlertType("dangerAlert", $danger-bg, $danger-border, $danger-color);
+
+@include AlertType(
+  "successAlert",
+  $success-bg,
+  $success-border,
+  $success-color
+);
+
+@include AlertType(
+  "warningAlert",
+  $warning-bg,
+  $warning-border,
+  $warning-color
+);
+
+@include AlertType("infoAlert", $info-bg, $info-border, $info-color);
+
+@include AlertType(
+  "primaryAlert",
+  $primary-bg,
+  $primary-border,
+  $primary-color
+);
